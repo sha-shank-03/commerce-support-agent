@@ -7,7 +7,7 @@ test('genuine replay is interactive with API access blocked',async({page})=>{
   await page.route('**/api/**',route=>{calls.push(route.request().url());return route.abort();});
   await page.goto('/#run');
   await expect(page.getByRole('heading',{level:1})).toContainText('Commerce support agent');
-  await expect(page.getByRole('button',{name:/CASE 01/})).toBeVisible();
+  await expect(page.getByRole('button',{name:/Case 1\b/})).toBeVisible();
   await expect(page.getByText('Real provider execution',{exact:false})).toBeVisible();
   const slider=page.getByRole('slider',{name:'Recorded timeline position'});
   await slider.fill('0');await expect(page.locator('.timeline li')).toHaveCount(0);
@@ -21,7 +21,7 @@ test('genuine replay is interactive with API access blocked',async({page})=>{
 
 test('mobile replay fits and invite entry is keyboard accessible',async({page})=>{
   await page.setViewportSize({width:390,height:844});await page.goto('/#run');
-  await expect(page.getByRole('button',{name:/CASE 01/})).toBeVisible();
+  await expect(page.getByRole('button',{name:/Case 1\b/})).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   const live=page.getByRole('tab',{name:'Invited live access'});await live.focus();await page.keyboard.press('Enter');
   if(process.env.EXPECT_LIVE_DISABLED==='true'){await expect(page.getByRole('heading',{name:'Live hosting is not enabled yet.'})).toBeVisible();return;}

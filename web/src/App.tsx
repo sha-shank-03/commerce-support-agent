@@ -1,11 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowUpRight,
   Check,
   ChevronRight,
-  Clock3,
-  Code2,
-  FileCheck2,
   Layers3,
   LockKeyhole,
   Play,
@@ -35,6 +31,7 @@ import {
   ReviewerBrief,
 } from "./console";
 import type { ConsoleView } from "./console-types";
+import { Sheet, Stamp, cash, decisionOf, sheetFor } from "./paper";
 import { projectRun } from "./replay";
 const liveAvailable =
   import.meta.env.DEV || import.meta.env.VITE_LIVE_AVAILABLE === "true";
@@ -191,15 +188,14 @@ export default function App() {
             </div>
             <span className="quiet">
               {mode === "replay"
-                ? "Recorded real runs · no model calls while browsing"
-                : "Synthetic data only · limited, metered AI execution"}
+                ? "Real runs, recorded. Browsing them makes no model calls."
+                : "Synthetic data only. Runs are limited and metered."}
             </span>
           </div>
           <RunOverview
             app="commerce"
             run={current}
             replay={mode === "replay"}
-            onSystem={() => setView("system")}
           />
           {error && (
             <div className="banner" role="alert">
@@ -256,9 +252,10 @@ export default function App() {
               <aside className="panel">
                 <div className="panelhead">
                   <h2>
-                    {mode === "replay" ? "The case files" : "Synthetic inbox"}
+                    {mode === "replay" ? "Recorded cases" : "Synthetic inbox"}
                   </h2>
                 </div>
+                <div className="scenarios">
                 {(mode === "replay"
                   ? replays.map((r) => r.run.ticket)
                   : liveTickets
@@ -272,16 +269,19 @@ export default function App() {
                       if (mode === "live") setRun(null);
                     }}
                   >
-                    <span className="number">
-                      CASE {String(i + 1).padStart(2, "0")}
-                    </span>
-                    {ticket.subject}
-                    <small>
-                      {ticket.scenario.replaceAll("_", " ")}{" "}
-                      <ChevronRight size={10} />
-                    </small>
+                    <Sheet
+                      kind={
+                        selected === i && current
+                          ? sheetFor(current.state)
+                          : "clean"
+                      }
+                    />
+                    <span>Case {i + 1}</span>
+                    <strong>{ticket.subject}</strong>
+                    <small>{ticket.scenario.replaceAll("_", " ")}</small>
                   </button>
                 ))}
+                </div>
                 {mode === "replay" && !replays.length && (
                   <div className="empty">
                     The first verified provider recordings are being prepared.
@@ -295,8 +295,8 @@ export default function App() {
               </aside>
               <main className="panel">
                 <div className="panelhead row">
-                  <h2>Investigation workspace</h2>
-                  <span className="pill">
+                  <h2>Investigation</h2>
+                  <span className={"pill " + (current?.state || "")}>
                     {current?.state.replaceAll("_", " ") || "Ready to inspect"}
                   </span>
                 </div>
@@ -329,16 +329,10 @@ export default function App() {
                           total={sourceRun.events.length}
                         />
                       )}
-                      <div className="row">
-                        <h2>{current.ticket.subject}</h2>
-                        <Clock3 size={16} />
-                      </div>
-                      <div className="card">
-                        <span className="avatar">SC</span>
-                        <strong style={{ fontSize: 12 }}>
-                          Synthetic customer
-                        </strong>
-                        <p className="message">{current.ticket.message}</p>
+                      <h2>{current.ticket.subject}</h2>
+                      <div className="letter">
+                        <span>From an invented customer</span>
+                        <p>{current.ticket.message}</p>
                       </div>
                       {mode === "live" ||
                       step >= (sourceRun?.events.length || 0) ? (
@@ -353,8 +347,10 @@ export default function App() {
                             <div>
                               <span>Paid amount</span>
                               <strong>
-                                {(current.order.totalMinor / 100).toFixed(2)}{" "}
-                                {current.order.currency}
+                                {cash(
+                                  current.order.totalMinor,
+                                  current.order.currency,
+                                )}
                               </strong>
                             </div>
                             <div>
@@ -370,14 +366,12 @@ export default function App() {
                           is revealed below as events progress.
                         </p>
                       )}
-                      <h3 style={{ marginTop: 24 }}>
-                        Evidence, not assumptions
-                      </h3>
+                      <h3 className="section">What it looked up</h3>
                       {current.evidence.map((e) => (
                         <details className="evidence" key={e.id}>
                           <summary>
                             {e.title}{" "}
-                            <span className="quiet">· {e.version}</span>
+                            <span className="quiet">version {e.version.replace(/^v/, "")}</span>
                           </summary>
                           <p>{e.content}</p>
                           <code>{e.id}</code>
@@ -385,30 +379,32 @@ export default function App() {
                       ))}
                       {current.summary && (
                         <div className="result">
-                          <div className="row">
-                            <h3>
-                              <Sparkles size={13} /> Agent recommendation
-                            </h3>
-                            <FileCheck2 size={16} />
-                          </div>
+                          <h3>What the agent recommends</h3>
                           <p>{current.summary}</p>
                         </div>
                       )}
                       {current.proposal && (
-                        <div className="approval">
+                        <div
+                          className={
+                            "approval" +
+                            (current.state === "awaiting_approval"
+                              ? ""
+                              : " settled")
+                          }
+                        >
                           <div className="row">
-                            <h3>
-                              <LockKeyhole size={13} /> Exact-action approval
-                            </h3>
+                            <h3>The exact action to approve</h3>
                             <span className="pill warning">
                               {current.proposal.kind.replaceAll("_", " ")}
                             </span>
                           </div>
                           <p>{current.proposal.reason}</p>
                           {current.proposal.amountMinor > 0 && (
-                            <strong>
-                              {(current.proposal.amountMinor / 100).toFixed(2)}{" "}
-                              {current.order.currency}
+                            <strong className="amount">
+                              {cash(
+                                current.proposal.amountMinor,
+                                current.order.currency,
+                              )}
                             </strong>
                           )}
                           {current.proposal.address && (
@@ -465,13 +461,16 @@ export default function App() {
                                 : "Approval already resolved."}
                             </p>
                           )}
+                          <Stamp
+                            key={current.id}
+                            decision={decisionOf(current.events)}
+                            fresh={mode === "live" || step !== 999}
+                          />
                         </div>
                       )}
                       {current.receipt && (
-                        <div className="result">
-                          <h3>
-                            <Check size={14} /> Action receipt
-                          </h3>
+                        <div className="result receipt">
+                          <h3>Action receipt</h3>
                           <p>{current.receipt.detail}</p>
                           <div className="mono">{current.receipt.id}</div>
                         </div>
@@ -479,7 +478,7 @@ export default function App() {
                       {current.state === "running" && (
                         <div className="loading" role="status">
                           {mode === "replay"
-                            ? "Recorded investigation — advance playback to reveal the next event."
+                            ? "Recorded investigation. Press play or step forward to see what happens next."
                             : "Investigating evidence…"}
                           {mode === "live" && <progress />}
                         </div>
@@ -582,9 +581,9 @@ export default function App() {
       )}
       <footer>
         <span>
-          Independent portfolio demonstration. Not affiliated with Sticker Mule.
+          Independent portfolio by Shashank. Not affiliated with Sticker Mule.
         </span>
-        <span>Read-only evidence → human approval → simulated receipt</span>
+        <span>Read-only evidence, a person approves, then a simulated receipt</span>
       </footer>
     </div>
   );

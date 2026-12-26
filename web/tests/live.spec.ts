@@ -20,10 +20,10 @@ test("invited live refund survives refresh and executes only after approval", as
   await page.getByRole("tab", { name: "Invited live access" }).click();
   await page.getByLabel("Invitation token").fill(invitation);
   await page.getByRole("button", { name: "Open live workspace" }).click();
-  await expect(page.getByRole("button", { name: /CASE 02/ })).toBeVisible({
+  await expect(page.getByRole("button", { name: /Case 2\b/ })).toBeVisible({
     timeout: 10000,
   });
-  await page.getByRole("button", { name: /CASE 02/ }).click();
+  await page.getByRole("button", { name: /Case 2\b/ }).click();
   await page.getByRole("button", { name: "Start investigation" }).click();
   await expect(
     page.getByRole("button", { name: "Approve simulated action" }),
