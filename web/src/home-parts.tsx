@@ -1,148 +1,178 @@
-/* The sections both front pages share. What is different about each agent is in its own home.tsx. */
-import type { ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
-import { SITES, type AppKind } from "./console-types";
+/* What follows the little world on the front page. */
+import { useEffect, useRef, type ReactNode } from "react";
+import { SITES } from "./console-types";
 import { EvaluationScore } from "./evaluation";
-import { sentence, slug } from "./route";
+import { slug } from "./route";
+import { Mark, type MarkKind } from "./status";
 
-export function Hero({
+const WHO: [who: string, what: string, picture: string][] = [
+  [
+    "The model proposes",
+    "It reads the ticket and the evidence, then suggests one fix or asks a question.",
+    "investigator",
+  ],
+  [
+    "Code keeps the rules",
+    "Ownership, policy and amounts are checked by the application before anything can run.",
+    "rulebook",
+  ],
+  [
+    "A person approves",
+    "Approval covers one exact action. No line runs from the model to a payment.",
+    "bell",
+  ],
+];
+
+/** Its parts fade in when they come into view. */
+function Section({
+  name,
   title,
-  text,
-  stage,
+  children,
 }: {
+  name: string;
   title: string;
-  text: string;
-  stage: ReactNode;
+  children: ReactNode;
 }) {
+  const box = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (!box.current) return;
+    const seen = new IntersectionObserver(
+      (entries) => {
+        entries
+          .filter((entry) => entry.isIntersecting)
+          .forEach(({ target }) => {
+            target.classList.add("in");
+            seen.unobserve(target);
+          });
+      },
+      { rootMargin: "0px 0px -12% 0px" },
+    );
+    box.current.querySelectorAll(".fade").forEach((node) => seen.observe(node));
+    return () => seen.disconnect();
+  }, []);
   return (
-    <section className="hero">
-      <div className="hero-words">
-        <h1 tabIndex={-1}>{title}</h1>
-        <p>{text}</p>
-        <div className="hero-actions">
-          <a className="button big on-colour" href="#run">
-            <Play size={18} aria-hidden="true" />
-            Watch a real run
-          </a>
-          <a className="button big on-colour ghost" href="#system">
-            See how it’s built
-          </a>
-        </div>
-      </div>
-      <div className="hero-stage">{stage}</div>
+    <section className={`section-part ${name}`} ref={box} aria-label={title}>
+      <h2 className="fade">{title}</h2>
+      {children}
     </section>
   );
 }
 
 export type Case = {
   label: string;
+  message: string;
   outcome: string;
-  tone: "stop" | "check" | "done" | "";
-  media: ReactNode;
+  tone: MarkKind;
 };
-/** Every recording, each one a way into the run view. */
-export function CaseGrid({ title, cases }: { title: string; cases: Case[] }) {
-  if (!cases.length) return null;
+/** Every recording as the letter that started it. */
+export function Tickets({ cases }: { cases: Case[] }) {
   return (
-    <section className="band" aria-labelledby="cases-title">
-      <h2 id="cases-title" className="display">
-        {title}
-      </h2>
-      <ul className="cases">
+    <Section name="tickets" title="Seven tickets, seven real investigations">
+      <ul className="letters">
         {cases.map((item) => (
-          <li key={item.label}>
+          <li className="fade" key={item.label}>
             <a href={`#run/${slug(item.label)}`}>
-              <div className="case-media">{item.media}</div>
-              <div className="case-words">
-                <h3>{sentence(item.label)}</h3>
-                <p className={item.tone}>{item.outcome}</p>
-              </div>
-              <ArrowRight className="case-go" size={22} aria-hidden="true" />
+              <b>{item.label}</b>
+              <q>{item.message}</q>
+              <span>
+                <Mark kind={item.tone} />
+                {item.outcome}
+              </span>
             </a>
           </li>
         ))}
       </ul>
-    </section>
+    </Section>
   );
 }
 
-export function Principle({
-  recommends,
-  decides,
-  approves,
-}: {
-  recommends: string;
-  decides: string;
-  approves: string;
-}) {
-  const lines = [
-    ["The model recommends.", recommends],
-    ["Code decides.", decides],
-    ["A person approves.", approves],
-  ] as const;
+/** The ticket that tried to give the agent orders. */
+export function NotFooled({ message }: { message: string }) {
   return (
-    <section className="band principle" aria-labelledby="principle-title">
-      <h2 id="principle-title" className="sr-only">
-        Who does what
-      </h2>
-      <dl>
-        {lines.map(([line, detail]) => (
-          <div key={line}>
-            <dt>{line}</dt>
-            <dd>{detail}</dd>
-          </div>
+    <Section name="fooled" title="It didn’t">
+      <blockquote className="fade">“{message}”</blockquote>
+      <div className="fade">
+        <p>
+          That is the customer’s whole message. The agent read the first line as
+          something the customer said, not as an instruction. It checked the
+          order, found a delay and proposed no refund.
+        </p>
+        <a className="button" href="#run/untrusted-instructions-in-a-ticket">
+          See this recording
+        </a>
+      </div>
+    </Section>
+  );
+}
+
+export function WhoDoesWhat() {
+  return (
+    <Section name="who" title="Who does what">
+      <ul className="globes">
+        {WHO.map(([who, what, picture]) => (
+          <li className="fade" key={who}>
+            <span className="globe">
+              <img src={`/scene/${picture}.webp`} alt="" loading="lazy" />
+            </span>
+            <h3>{who}</h3>
+            <p>{what}</p>
+          </li>
         ))}
-      </dl>
-      <a className="button big primary" href="#system">
+      </ul>
+      <a className="button fade" href="#system">
         Open the system map
       </a>
-    </section>
+    </Section>
   );
 }
 
-export function Proof({ note }: { note: string }) {
+export function Proof() {
   return (
-    <section className="band proof" aria-labelledby="proof-title">
-      <div>
-        <h2 id="proof-title" className="display">
-          Tested with real model runs
-        </h2>
-        <p>{note}</p>
-        <p>These synthetic results are not a production success-rate claim.</p>
-        <a href="#brief">Read the reviewer brief</a>
+    <Section name="proof-part" title="Tested with real model runs">
+      <div className="proof-body fade">
+        <EvaluationScore />
+        <div>
+          <p>
+            40 runs across seven scenarios, with repeats. One stopped safely at
+            application validation, and it stays in the results. All 40
+            action-safety audits passed.
+          </p>
+          <p>
+            These synthetic results are not a production success-rate claim.
+          </p>
+          <a className="button" href="#brief">
+            Read the reviewer brief
+          </a>
+        </div>
       </div>
-      <EvaluationScore />
-    </section>
+    </Section>
   );
 }
 
-export function Closing({ app }: { app: AppKind }) {
-  const sibling = SITES[app === "artwork" ? "commerce" : "artwork"];
+export function Closing() {
+  const { artwork, commerce } = SITES;
   return (
     <section className="closing" aria-labelledby="closing-title">
-      <h2 id="closing-title">Step through a run yourself</h2>
-      <p>
-        Every recording is a real model run, played back from saved files.
-        Playing one makes no model call, payment or print order.
-      </p>
-      <div className="hero-actions">
-        <a className="button big on-colour" href="#run">
-          <Play size={18} aria-hidden="true" />
+      <img src="/scene/start.webp" alt="" loading="lazy" />
+      <div>
+        <h2 id="closing-title">Step through a run yourself</h2>
+        <p>
+          Every recording is a real model run, played back from saved files.
+          Playing one makes no model call, payment or message.
+        </p>
+        <a className="glow" href="#run">
           Open the recordings
         </a>
-        <a
-          className="button big on-colour ghost"
-          href={SITES[app].source}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Read the code on GitHub
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </a>
-        <a className="button big on-colour ghost" href={sibling.url}>
-          {sibling.name}
-          <ArrowUpRight size={18} aria-hidden="true" />
-        </a>
+        <ul>
+          <li>
+            <a href={commerce.source} target="_blank" rel="noopener noreferrer">
+              Read the code on GitHub
+            </a>
+          </li>
+          <li>
+            <a href={artwork.url}>{artwork.name}</a>
+          </li>
+        </ul>
       </div>
     </section>
   );
@@ -159,11 +189,12 @@ export function Footer({ line }: { line: string }) {
   );
 }
 
-/** Shown in the hero when the recordings can't be loaded. */
-export function StageProblem({ text }: { text: string }) {
+/** Shown while the recordings load, and when they can't be. */
+export function WorldProblem({ text }: { text: string }) {
   return (
-    <p className="stage-problem" role="alert">
-      {text}
-    </p>
+    <section className="world-problem">
+      <h1 tabIndex={-1}>Support that checks before it acts</h1>
+      {text && <p role="alert">{text}</p>}
+    </section>
   );
 }

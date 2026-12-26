@@ -10,11 +10,11 @@ No real payments, messages or customer accounts are connected. Source is availab
 
 Invite-only hosted execution is verified; public replays need no invitation, backend or API key. See the companion [Artwork Proof Agent](https://github.com/sha-shank-03/artwork-proof-agent).
 
-The front page plays a recorded case, and the system map shows every component and its boundary. Run view exposes synchronized replay, evidence, exact-action approval boundaries and real per-call model telemetry. Reviewer brief provides architecture, actual evaluation history and limitations. The redesigned deployment passed 27 hosted browser checks across Chromium, Firefox and WebKit; see [UI verification](docs/UI_VERIFICATION.md).
+The front page tells a recorded case inside a small 3D world, and the system map shows every component and its boundary. Run view exposes synchronized replay, evidence, exact-action approval boundaries and real per-call model telemetry. Reviewer brief provides architecture, actual evaluation history and limitations. The earlier design passed 27 hosted browser checks across Chromium, Firefox and WebKit ([UI verification](docs/UI_VERIFICATION.md)); the current one has been checked locally in Chromium.
 
 ## Interface
 
-![Commerce front page: a recorded damaged-delivery case, with the proposed refund waiting for a person to approve it](docs/screenshots/overview.png)
+![Commerce front page: a small 3D planet under a glass dome, with the places where one recorded damaged-delivery case is told step by step](docs/screenshots/overview.png)
 
 ![Commerce system map showing Go authorization, Python orchestration, GPT-5.6 Luna, PostgreSQL, MCP and browser integrations](docs/screenshots/system-map.png)
 

@@ -23,6 +23,7 @@ import {
   type Ticket,
 } from "./api";
 import { ReviewerBrief } from "./brief";
+import { decisionOf } from "./decision";
 import { Header, PageTitle, useFreshPage } from "./header";
 import { Home } from "./home";
 import { Footer } from "./home-parts";
@@ -30,7 +31,7 @@ import { useSlider, useStrip } from "./motion";
 import { projectRun } from "./replay";
 import { slug, useRoute } from "./route";
 import { Playback, RunOverview } from "./run-parts";
-import { DecisionBadge, Mark, cash, decisionOf, markFor } from "./status";
+import { DecisionBadge, Mark, cash, markFor } from "./status";
 import { SystemMap } from "./system-map";
 import { TracePanel } from "./trace-panel";
 const liveAvailable =
@@ -138,7 +139,7 @@ export default function App() {
   }
   const events = current?.events || [];
   return (
-    <div className="shell">
+    <div className={`shell on-${view}`}>
       <Header app="commerce" view={view} />
       <main id="content" tabIndex={-1}>
         {view === "home" && <Home replays={replays} problem={error} />}
@@ -462,6 +463,7 @@ export default function App() {
                             <DecisionBadge
                               key={current.id}
                               decision={decisionOf(current.events)}
+                              recorded={mode === "replay"}
                             />
                           </div>
                         )}

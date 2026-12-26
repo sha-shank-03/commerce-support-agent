@@ -1,5 +1,7 @@
 # Agent console redesign — implementation plan
 
+Historical plan. The front page and the look of the console have been redesigned since, so parts of it (the system map as the first view, light and dark themes) no longer describe what is here.
+
 ## Confirmed baseline
 
 Two independently runnable React/Vite applications have working invitation, approval and spending controls. Commerce uses Go/GraphQL plus one Python OpenAI Agents SDK agent; Artwork uses FastAPI and a bounded Luna Responses loop. Public replays must stay static and never call the backend. Model selection, prompts, authorization, budgets and existing customer applications are outside this redesign.

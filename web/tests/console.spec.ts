@@ -36,10 +36,6 @@ test(
     await expect(page.locator(".node-inspector h3")).toHaveText("PostgreSQL");
     await expect(page.locator(".map-edges > path")).toHaveCount(6);
     await expect(page.locator(".map-edges > path.active")).toHaveCount(1);
-    await page.getByRole("button", { name: "Switch to dark theme" }).click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await page.reload();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page
       .getByRole("link", { name: "Reviewer brief", exact: true })
       .click();
