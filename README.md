@@ -38,7 +38,7 @@ The current Luna evaluation set passed **39/40 task cases (97.5%)** and **40/40 
 
 ## Local setup
 
-Requirements: Go 1.27.1+, Python 3.12, uv, Node 22+, PostgreSQL 17. Dependency locks are committed. Use a new, portfolio-only database.
+Requirements: Go 1.27.5+, Python 3.12, uv, Node 22+, PostgreSQL 17. Dependency locks are committed. Use a new, portfolio-only database.
 
 ```sh
 uv sync --frozen

@@ -1,5 +1,5 @@
 {
-  "recordedDate": "2026-09-13",
+  "recordedDate": "2026-12-26",
   "scope": "Installed locked Python environment (including test tools), complete npm lock metadata (including optional platforms), and resolved Go modules. Metadata inventory, not a legal opinion or binary redistribution licence.",
   "python": [
     {
@@ -46,10 +46,10 @@
     },
     {
       "name": "certifi",
-      "version": "2026.7.22",
+      "version": "2026.11.20",
       "license": "MPL-2.0",
       "noticeFiles": [
-        "certifi-2026.7.22.dist-info/licenses/LICENSE"
+        "certifi-2026.11.20.dist-info/licenses/LICENSE"
       ]
     },
     {
@@ -110,10 +110,10 @@
     },
     {
       "name": "filelock",
-      "version": "3.32.6",
+      "version": "4.7.0",
       "license": "MIT",
       "noticeFiles": [
-        "filelock-3.32.6.dist-info/licenses/LICENSE"
+        "filelock-4.7.0.dist-info/licenses/LICENSE"
       ]
     },
     {
@@ -273,10 +273,10 @@
     },
     {
       "name": "msgpack",
-      "version": "1.2.2",
+      "version": "1.2.4",
       "license": "Apache-2.0",
       "noticeFiles": [
-        "msgpack-1.2.2.dist-info/licenses/COPYING"
+        "msgpack-1.2.4.dist-info/licenses/COPYING"
       ]
     },
     {
@@ -481,11 +481,11 @@
     },
     {
       "name": "PyJWT",
-      "version": "2.14.0",
+      "version": "2.15.1",
       "license": "MIT",
       "noticeFiles": [
-        "pyjwt-2.14.0.dist-info/licenses/AUTHORS.rst",
-        "pyjwt-2.14.0.dist-info/licenses/LICENSE"
+        "pyjwt-2.15.1.dist-info/licenses/AUTHORS.rst",
+        "pyjwt-2.15.1.dist-info/licenses/LICENSE"
       ]
     },
     {
@@ -638,10 +638,10 @@
     },
     {
       "name": "urllib3",
-      "version": "2.7.0",
+      "version": "2.8.1",
       "license": "MIT",
       "noticeFiles": [
-        "urllib3-2.7.0.dist-info/licenses/LICENSE.txt"
+        "urllib3-2.8.1.dist-info/licenses/LICENSE.txt"
       ]
     },
     {
@@ -811,21 +811,21 @@
     },
     {
       "name": "@envelop/core",
-      "version": "5.6.0",
+      "version": "5.6.1",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@envelop/instrumentation",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@envelop/types",
-      "version": "5.2.1",
+      "version": "5.2.2",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -1014,70 +1014,77 @@
     },
     {
       "name": "@fastify/busboy",
-      "version": "3.2.2",
+      "version": "3.2.7",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-codegen/add",
-      "version": "7.1.0",
+      "version": "7.1.1",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-codegen/cli",
-      "version": "7.4.1",
+      "version": "7.4.6",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-codegen/client-preset",
-      "version": "6.1.3",
+      "version": "6.2.3",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-codegen/core",
-      "version": "6.2.0",
+      "version": "6.2.2",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-codegen/gql-tag-operations",
-      "version": "6.1.0",
+      "version": "6.1.1",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-codegen/plugin-helpers",
-      "version": "7.3.0",
+      "version": "7.4.2",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@graphql-codegen/plugin-helpers",
+      "version": "6.3.0",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-codegen/schema-ast",
-      "version": "6.1.0",
+      "version": "6.1.1",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-codegen/typed-document-node",
-      "version": "7.1.0",
+      "version": "7.2.0",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-codegen/typescript",
-      "version": "6.1.0",
+      "version": "6.1.2",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -1090,127 +1097,57 @@
       "optional": false
     },
     {
-      "name": "@graphql-codegen/plugin-helpers",
-      "version": "6.3.0",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-codegen/visitor-plugin-common",
-      "version": "6.3.0",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "auto-bind",
-      "version": "4.0.0",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "change-case",
-      "version": "4.1.2",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "change-case-all",
-      "version": "1.0.15",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "sponge-case",
-      "version": "1.0.1",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "swap-case",
-      "version": "2.0.2",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
       "name": "@graphql-codegen/typescript-operations",
-      "version": "6.1.6",
+      "version": "6.2.0",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-codegen/visitor-plugin-common",
-      "version": "7.2.5",
+      "version": "6.3.0",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@graphql-codegen/visitor-plugin-common",
+      "version": "7.5.0",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-hive/signal",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-tools/apollo-engine-loader",
-      "version": "8.0.36",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "12.0.1",
+      "version": "8.0.40",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-tools/batch-execute",
-      "version": "10.2.0",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "12.0.1",
+      "version": "10.3.2",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-tools/code-file-loader",
-      "version": "8.1.39",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "12.0.1",
+      "version": "8.1.43",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-tools/delegate",
-      "version": "12.2.0",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "12.0.1",
+      "version": "12.3.6",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -1224,182 +1161,91 @@
     },
     {
       "name": "@graphql-tools/executor",
-      "version": "2.0.1",
+      "version": "2.1.0",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-tools/executor-common",
-      "version": "1.1.0",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "12.0.1",
+      "version": "1.1.1",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-tools/executor-graphql-ws",
-      "version": "3.2.0",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "12.0.1",
+      "version": "3.2.2",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-tools/executor-http",
-      "version": "3.4.1",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "12.0.1",
+      "version": "3.6.2",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-tools/executor-legacy-ws",
-      "version": "1.1.35",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "12.0.1",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "12.0.1",
+      "version": "1.1.39",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-tools/git-loader",
-      "version": "8.0.42",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "12.0.1",
+      "version": "8.0.46",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-tools/github-loader",
-      "version": "9.1.8",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "12.0.1",
+      "version": "9.1.13",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-tools/graphql-file-loader",
-      "version": "8.1.20",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "12.0.1",
+      "version": "8.1.24",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-tools/graphql-tag-pluck",
-      "version": "8.3.37",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "12.0.1",
+      "version": "8.3.41",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-tools/import",
-      "version": "7.2.0",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "12.0.1",
+      "version": "7.2.4",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-tools/json-file-loader",
-      "version": "8.0.34",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "12.0.1",
+      "version": "8.0.38",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-tools/load",
-      "version": "8.1.17",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "12.0.1",
+      "version": "8.1.21",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-tools/merge",
-      "version": "9.2.4",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "12.0.1",
+      "version": "9.2.8",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -1413,63 +1259,35 @@
     },
     {
       "name": "@graphql-tools/relay-operation-optimizer",
-      "version": "7.1.10",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "12.0.1",
+      "version": "7.1.14",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-tools/schema",
-      "version": "10.1.1",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "12.0.1",
+      "version": "10.1.5",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-tools/url-loader",
-      "version": "9.1.9",
+      "version": "9.1.14",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-tools/utils",
-      "version": "12.0.1",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "11.2.2",
+      "version": "12.1.0",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
       "name": "@graphql-tools/wrap",
-      "version": "11.2.0",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "@graphql-tools/utils",
-      "version": "12.0.1",
+      "version": "11.2.8",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -1931,7 +1749,7 @@
     },
     {
       "name": "@types/ws",
-      "version": "8.18.1",
+      "version": "8.18.2",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -1945,7 +1763,56 @@
     },
     {
       "name": "@whatwg-node/disposablestack",
+      "version": "0.1.0",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@whatwg-node/disposablestack",
+      "version": "0.1.0",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@whatwg-node/disposablestack",
+      "version": "0.1.0",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@whatwg-node/disposablestack",
+      "version": "0.1.0",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@whatwg-node/disposablestack",
       "version": "0.0.6",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@whatwg-node/fetch",
+      "version": "0.12.1",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@whatwg-node/fetch",
+      "version": "0.12.1",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@whatwg-node/fetch",
+      "version": "0.12.1",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -1959,7 +1826,28 @@
     },
     {
       "name": "@whatwg-node/node-fetch",
-      "version": "0.8.6",
+      "version": "0.9.6",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@whatwg-node/node-fetch",
+      "version": "0.9.6",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@whatwg-node/node-fetch",
+      "version": "0.9.6",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@whatwg-node/node-fetch",
+      "version": "0.8.7",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -1967,6 +1855,69 @@
     {
       "name": "@whatwg-node/promise-helpers",
       "version": "1.3.2",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@whatwg-node/promise-helpers",
+      "version": "1.3.2",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@whatwg-node/promise-helpers",
+      "version": "1.3.2",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@whatwg-node/promise-helpers",
+      "version": "1.3.2",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@whatwg-node/promise-helpers",
+      "version": "1.3.2",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@whatwg-node/promise-helpers",
+      "version": "1.3.2",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@whatwg-node/promise-helpers",
+      "version": "1.3.2",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@whatwg-node/promise-helpers",
+      "version": "1.3.2",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@whatwg-node/promise-helpers",
+      "version": "1.3.2",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "@whatwg-node/promise-helpers",
+      "version": "2.0.2",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -2022,6 +1973,13 @@
     },
     {
       "name": "auto-bind",
+      "version": "4.0.0",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "auto-bind",
       "version": "5.0.1",
       "license": "MIT",
       "development": true,
@@ -2035,6 +1993,13 @@
       "optional": false
     },
     {
+      "name": "balanced-match",
+      "version": "4.0.4",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
       "name": "baseline-browser-mapping",
       "version": "2.11.23",
       "license": "Apache-2.0",
@@ -2043,7 +2008,14 @@
     },
     {
       "name": "brace-expansion",
-      "version": "2.1.4",
+      "version": "2.1.8",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "brace-expansion",
+      "version": "5.1.6",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -2099,7 +2071,21 @@
     },
     {
       "name": "change-case",
+      "version": "4.1.2",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "change-case",
       "version": "5.4.4",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "change-case-all",
+      "version": "1.0.15",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -2147,20 +2133,6 @@
       "optional": false
     },
     {
-      "name": "string-width",
-      "version": "7.2.0",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "wrap-ansi",
-      "version": "9.0.2",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
       "name": "colorette",
       "version": "1.4.0",
       "license": "MIT",
@@ -2196,8 +2168,8 @@
       "optional": false
     },
     {
-      "name": "parse-json",
-      "version": "5.2.0",
+      "name": "cosmiconfig",
+      "version": "8.3.6",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -2365,7 +2337,7 @@
     },
     {
       "name": "fastq",
-      "version": "1.20.3",
+      "version": "1.20.5",
       "license": "ISC",
       "development": true,
       "optional": false
@@ -2449,42 +2421,7 @@
     },
     {
       "name": "graphql-config",
-      "version": "5.1.6",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "balanced-match",
-      "version": "4.0.4",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "brace-expansion",
-      "version": "5.0.9",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "cosmiconfig",
-      "version": "8.3.6",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "minimatch",
-      "version": "10.2.6",
-      "license": "BlueOak-1.0.0",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "parse-json",
-      "version": "5.2.0",
+      "version": "5.1.8",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -2505,7 +2442,7 @@
     },
     {
       "name": "graphql-ws",
-      "version": "6.2.1",
+      "version": "6.5.0",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -2548,13 +2485,6 @@
     {
       "name": "import-fresh",
       "version": "3.3.1",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "resolve-from",
-      "version": "4.0.0",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -2673,7 +2603,7 @@
     },
     {
       "name": "isows",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -2770,27 +2700,6 @@
       "optional": false
     },
     {
-      "name": "slice-ansi",
-      "version": "7.1.2",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "string-width",
-      "version": "7.2.0",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
-      "name": "wrap-ansi",
-      "version": "9.0.2",
-      "license": "MIT",
-      "development": true,
-      "optional": false
-    },
-    {
       "name": "loose-envify",
       "version": "1.4.0",
       "license": "MIT",
@@ -2854,16 +2763,16 @@
       "optional": false
     },
     {
-      "name": "picomatch",
-      "version": "2.3.2",
+      "name": "mimic-function",
+      "version": "5.0.1",
       "license": "MIT",
       "development": true,
       "optional": false
     },
     {
-      "name": "mimic-function",
-      "version": "5.0.1",
-      "license": "MIT",
+      "name": "minimatch",
+      "version": "10.2.6",
+      "license": "BlueOak-1.0.0",
       "development": true,
       "optional": false
     },
@@ -2974,6 +2883,20 @@
     },
     {
       "name": "parse-json",
+      "version": "5.2.0",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "parse-json",
+      "version": "5.2.0",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "parse-json",
       "version": "8.3.0",
       "license": "MIT",
       "development": true,
@@ -3018,6 +2941,13 @@
       "name": "picocolors",
       "version": "1.1.1",
       "license": "ISC",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "picomatch",
+      "version": "2.3.2",
+      "license": "MIT",
       "development": true,
       "optional": false
     },
@@ -3121,6 +3051,13 @@
     },
     {
       "name": "resolve-from",
+      "version": "4.0.0",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "resolve-from",
       "version": "5.0.0",
       "license": "MIT",
       "development": true,
@@ -3177,7 +3114,7 @@
     },
     {
       "name": "semver",
-      "version": "6.3.1",
+      "version": "6.3.2",
       "license": "ISC",
       "development": true,
       "optional": false
@@ -3191,7 +3128,7 @@
     },
     {
       "name": "shell-quote",
-      "version": "1.10.0",
+      "version": "1.12.0",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -3212,6 +3149,13 @@
     },
     {
       "name": "slice-ansi",
+      "version": "7.1.2",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "slice-ansi",
       "version": "8.0.0",
       "license": "MIT",
       "development": true,
@@ -3226,8 +3170,15 @@
     },
     {
       "name": "source-map-js",
-      "version": "1.2.1",
+      "version": "1.3.0",
       "license": "BSD-3-Clause",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "sponge-case",
+      "version": "1.0.1",
+      "license": "MIT",
       "development": true,
       "optional": false
     },
@@ -3241,6 +3192,20 @@
     {
       "name": "string-env-interpolation",
       "version": "1.0.1",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "string-width",
+      "version": "7.2.0",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "string-width",
+      "version": "7.2.0",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -3268,6 +3233,13 @@
     },
     {
       "name": "swap-case",
+      "version": "2.0.2",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "swap-case",
       "version": "3.0.3",
       "license": "MIT",
       "development": true,
@@ -3275,7 +3247,7 @@
     },
     {
       "name": "sync-fetch",
-      "version": "0.6.0",
+      "version": "0.7.1",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -3312,6 +3284,41 @@
       "name": "ts-log",
       "version": "3.0.3",
       "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "tslib",
+      "version": "2.9.1",
+      "license": "0BSD",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "tslib",
+      "version": "2.9.1",
+      "license": "0BSD",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "tslib",
+      "version": "2.9.1",
+      "license": "0BSD",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "tslib",
+      "version": "2.9.1",
+      "license": "0BSD",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "tslib",
+      "version": "2.9.1",
+      "license": "0BSD",
       "development": true,
       "optional": false
     },
@@ -3394,7 +3401,7 @@
     },
     {
       "name": "vite",
-      "version": "7.3.6",
+      "version": "7.3.8",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -3408,7 +3415,21 @@
     },
     {
       "name": "whatwg-mimetype",
-      "version": "4.0.0",
+      "version": "5.0.0",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "wrap-ansi",
+      "version": "9.0.2",
+      "license": "MIT",
+      "development": true,
+      "optional": false
+    },
+    {
+      "name": "wrap-ansi",
+      "version": "9.0.2",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -3422,7 +3443,7 @@
     },
     {
       "name": "ws",
-      "version": "8.21.3",
+      "version": "8.23.4",
       "license": "MIT",
       "development": true,
       "optional": false
@@ -3492,7 +3513,7 @@
     },
     {
       "name": "zod",
-      "version": "4.6.4",
+      "version": "4.6.7",
       "license": "MIT",
       "development": false,
       "optional": false
@@ -3571,28 +3592,28 @@
     },
     {
       "name": "golang.org/x/mod",
-      "version": "v0.37.0",
+      "version": "v0.38.0",
       "noticeFiles": [
         "LICENSE"
       ]
     },
     {
       "name": "golang.org/x/sync",
-      "version": "v0.21.0",
+      "version": "v0.22.0",
       "noticeFiles": [
         "LICENSE"
       ]
     },
     {
       "name": "golang.org/x/text",
-      "version": "v0.39.0",
+      "version": "v0.41.0",
       "noticeFiles": [
         "LICENSE"
       ]
     },
     {
       "name": "golang.org/x/tools",
-      "version": "v0.47.0",
+      "version": "v0.48.0",
       "noticeFiles": [
         "LICENSE"
       ]
