@@ -21,7 +21,7 @@ test("replay playback hides future evidence, approvals and receipts", async ({
     page.getByRole("heading", { name: "Action receipt", exact: false }),
   ).toHaveCount(0);
   await expect(
-    page.getByRole("heading", { name: "Proposed resolution", exact: false }),
+    page.getByRole("heading", { name: "The exact action to approve" }),
   ).toHaveCount(0);
   await expect(
     page.getByText("Order values are a final snapshot.", { exact: false }),
