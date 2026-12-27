@@ -191,6 +191,27 @@ for (const width of [320, 390, 768, 1440])
     }
   });
 
+/** Letters come out a little wider on some computers, and a stand-in font shows first. */
+const SPARE_ROOM = 0.1;
+for (const width of [320, 390])
+  test(`the big score keeps room to spare on a ${width}px screen`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 844 });
+    for (const view of ["home", "brief"]) {
+      await page.goto(`/#${view}`);
+      const score = page.locator(".score-count");
+      await expect(score.locator(".roll")).toBeAttached();
+      const spare = await score.evaluate(async (node) => {
+        await document.fonts.ready;
+        const box = node.parentElement!.getBoundingClientRect();
+        const number = node.querySelector(".roll")!.getBoundingClientRect();
+        return (box.right - number.right) / box.width;
+      });
+      expect(spare, view).toBeGreaterThanOrEqual(SPARE_ROOM);
+    }
+  });
+
 test("on a phone the menu sits at the bottom of the screen, clear of the header", async ({
   page,
 }) => {

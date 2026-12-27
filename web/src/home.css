@@ -19,7 +19,7 @@
 
 /* One lantern for each test run; the one that stopped stays dark */
 .proof-body { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: end; gap: 40px clamp(36px, 6vw, 110px); margin-top: clamp(24px, 3vw, 44px); } .proof-body p { max-width: 30em; font-size: 22px; } .proof-body div > p + p { margin-top: 16px; color: var(--muted); } .proof-body .button { margin-top: 30px; }
-.score > .score-count { max-width: none; } .score-count strong { display: block; font: 400 clamp(84px, 11.5vw, 190px)/0.95 var(--display); color: var(--glow); filter: drop-shadow(0 0 26px rgb(255 178 90 / 0.4)); } .score-count .roll .digit:not(:first-child) { margin-left: -0.09em; } .score-count > span { display: block; margin-top: 8px; font-size: 23px; }
+.score > .score-count { max-width: none; } .score-count strong { display: block; font: 400 clamp(min(18vw, 84px), 11.5vw, 190px)/0.95 var(--display); color: var(--glow); filter: drop-shadow(0 0 26px rgb(255 178 90 / 0.4)); } .score-count .roll .digit:not(:first-child) { margin-left: -0.09em; } .score-count > span { display: block; margin-top: 8px; font-size: 23px; }
 .score-squares { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 18px 6px; max-width: 760px; margin-top: 26px; list-style: none; } .score-squares li { position: relative; height: 40px; border-top: 1px solid var(--edge); } .score-squares li::before { content: ""; position: absolute; left: 50%; top: 0; width: 1px; height: 15px; background: var(--edge); } .score-squares li::after { content: ""; position: absolute; left: calc(50% - 7px); top: 14px; width: 14px; height: 18px; border-radius: 6px 6px 7px 7px; background: radial-gradient(#fff3d6, #ffc163 70%); box-shadow: 0 0 16px 2px rgb(255 180 90 / 0.65); animation: kindle 0.9s backwards; animation-delay: inherit; } .score-squares li.missed::after { background: #2a1a10; box-shadow: inset 0 0 0 1px var(--stop); }
 @keyframes kindle { from { opacity: 0.12; box-shadow: none; } }
 
@@ -31,4 +31,3 @@
   .letters { gap: 18px; } .letters li, .letters li:nth-child(-n + 3) { grid-column: 1 / -1; } .letters a { min-height: 0; padding: 24px; } .fooled, .proof-body, .globes { grid-template-columns: minmax(0, 1fr); } .fooled blockquote { grid-area: auto; order: -1; } .globe { width: min(80%, 320px); }
   .score-squares { grid-template-columns: repeat(10, minmax(0, 1fr)); } .closing::after { background: linear-gradient(var(--bg), transparent 20%, rgb(11 7 5 / 0.92) 70%); } .closing > div { padding-bottom: 40px; } .closing > img { object-position: 72% 0; }
 }
-@media (max-width: 360px) { .score-count strong { font-size: 70px; } }
